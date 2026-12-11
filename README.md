@@ -9,6 +9,7 @@
 | [Hardware](hardware/README.md) | Schematic, connector mapping, and board views |
 | [Software](software/README.md) | Direct GPIO example, I²C scanner and firmware status |
 | [Product Reference source](tools/product-reference/README.md) | Electrical interfaces, operation and bench verification |
+| [Hardware downloads](docs/index.html) | Generated manual, pinouts and board resources |
 
 ## Applications
 
