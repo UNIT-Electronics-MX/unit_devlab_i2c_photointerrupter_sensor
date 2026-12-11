@@ -1,0 +1,78 @@
+# DevLab: I2C GT36537 LDR Ambient Light Sensor
+
+The **DevLab I2C GT36537 LDR Ambient Light Sensor** is a small ambient light sensor module that contains the **GT36537 photoresistor (LDR)** and an onboard **microcontroller**. This version has an **I2C interface** that allows the sensor signal to be captured, processed and accessed digitally from an I2C host using the DevLab Device Protocol (DDP), unlike a typical LDR module which only offers an analog output.
+
+The module also includes a dedicated header for direct access to the **raw sensor signal**, allowing the GT36537 divider output to be used directly for analog measurements, testing, characterization or custom signal processing. The board has one populated I2C connector and two optional I2C connector positions for integration with other DevLab modules and I2C based systems.
+
+
+<div align="center">
+
+<img src="hardware/resources/unit_top_v_1_0_ue0164_i2c_ldr_light_sensor_3d.png" width="450px" alt="DevLab I2C LDR Light Sensor top view">
+<p><em>DevLab I2C LDR Light Sensor</em></p>
+
+</div>
+
+
+<div align="center">
+
+### Quick Setup
+
+[<img src="https://img.shields.io/badge/Product%20Wiki-blue?style=for-the-badge" alt="Product Wiki">](#)
+[<img src="https://img.shields.io/badge/Datasheet-green?style=for-the-badge" alt="Datasheet">](docs/hardware/unit_product_reference_v_1_1_0_ue0164_i2c_ldr_photoresistor_light_sensor.pdf)
+[<img src="https://img.shields.io/badge/Buy%20Now-orange?style=for-the-badge" alt="Buy Now">](https://uelectronics.com/)
+[<img src="https://img.shields.io/badge/Getting%20Started-purple?style=for-the-badge" alt="Getting Started">](software/)
+
+</div>
+
+
+## Overview
+
+| Feature | Description |
+|---|---|
+| Product | DevLab I2C GT36537 LDR Ambient Light Sensor |
+| MPN | UE0164 |
+| Sensor | GT36537 Ambient Light Sensor |
+| Sensor Type | Ambient light photoresistor (LDR) |
+| Onboard MCU | 32-bit Arm Cortex-M0+ microcontroller |
+| Main Interface | I2C (DevLab Device Protocol, DDP 1.0) |
+| Raw Signal Access | Direct sensor signal available through dedicated header |
+| I2C Connectivity | One populated connector and two optional connector positions |
+| Status Indicators | Power and user/status LEDs |
+| Debug / Test | Dedicated test points |
+| Module Function | Ambient light acquisition and I2C sensor interface |
+| Factory I2C Address | `0x26` (7-bit) |
+| DDP Device ID | `0x0106` |
+
+
+### How It Works
+
+The **GT36537** photoresistor (LDR) changes resistance according to the incident ambient light level. Wired as a voltage divider, its midpoint is read by the onboard **microcontroller** through a 12-bit ADC input, updated roughly every 20 ms.
+
+The microcontroller makes the resulting reading available through the **I2C interface** using the DevLab Device Protocol (DDP): the module answers as DDP Device ID `0x0106` at the factory I2C address `0x26`.
+
+The board also exposes the sensor signal through the **RAW Signal Header**, allowing direct access to the unprocessed GT36537 divider output independently of the I2C interface.
+
+This architecture provides two ways to work with the sensor:
+
+- **I2C interface:** Easy digital integration with microcontrollers and other I2C systems.
+- **RAW signal:** Direct access to the sensor output for analog measurements, testing, or custom processing.
+
+
+## Applications
+
+- Ambient light monitoring.
+- Automatic display brightness adjustment.
+- Smart lighting systems.
+- Home and industrial automation.
+- IoT environmental monitoring.
+- Light-level data logging.
+- Educational and prototyping applications.
+- Sensor characterization using the RAW signal output.
+- Integration into I2C sensor networks.
+
+
+## 📝 License
+
+All hardware and documentation in this project are licensed under the **MIT License**.
+
+Please refer to [`LICENSE`](LICENSE) for full terms.
