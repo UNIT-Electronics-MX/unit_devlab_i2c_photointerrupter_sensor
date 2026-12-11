@@ -1,80 +1,42 @@
-# DevLab I2C LDR Photoresistor Light Sensor Hardware
-
-## Hardware Scope
-
-This page records the available hardware files for **DevLab I2C LDR Photoresistor Light Sensor**. Values not supported by a product-specific drawing or schematic remain unspecified.
+# DevLab I2C Photointerrupter Sensor Hardware
 
 | Field | Value |
 |---|---|
-| MPN | UE0164 |
+| MPN | UE0174 |
+| Photointerrupter (IC2) | 8ITR523S02FB0002 |
+| Microcontroller (IC1) | PY32F003L24D6TR |
+| Supply rail | VSYS |
+| Schematic revision | 1.0 |
+| Board image version | 1.1.0 |
 
-## Power Tree
+## Board Views
 
-A dedicated board-level power-tree drawing is not included in the available product-specific files.
+![UE0174 top view](resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png)
 
-## Block Diagram
+![UE0174 bottom view](resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png)
 
-A dedicated functional block diagram is not included in the available product-specific files.
-
-## Naming Rules
-
-- Product name: **DevLab I2C LDR Photoresistor Light Sensor**.
-- Product family: **UNIT DevLab ecosystem**.
-- Existing source filenames retain their published names and revisions.
-- Generated Product Reference: `unit_product_reference_v_1_1_0_ue0164_i2c_ldr_photoresistor_light_sensor.pdf`.
-
-## Hardware
-
-![UE0164 top view](resources/unit_top_v_1_0_ue0164_i2c_ldr_light_sensor_3d.png)
-
-![UE0164 bottom view](resources/unit_btm_v_1_0_ue0164_i2c_ldr_light_sensor_3d.png)
-
-### Schematic
-
-[UE0164 Rev 1.0.0 schematic](unit_sch_v_1_0_0_ue0164_devlab_i2c_ldr_sensor.pdf)
+- [Top 2D view](resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png)
+- [Bottom 2D view](resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png)
+- [Electrical schematic](./unit_sch_v_1_0_0_ue0174_i2c_photointerrupter_sensor.pdf)
 
 ## Pinout
 
-- [English pinout](./unit_pinout_v_1_0_ue0164_i2c_ldr_photoresistor_light_sensor_en.pdf)
-- [Spanish pinout](./unit_pinout_v_1_0_ue0164_i2c_ldr_photoresistor_light_sensor_es.pdf)
+| Pin | J1 / J3 / J4 | J2 |
+|---|---|---|
+| 1 | GND | SIGNAL |
+| 2 | VSYS | GND |
+| 3 | SDA | VSYS |
+| 4 | SCL | — |
 
-## Dimensions
-
-- [Board dimensions](resources/unit_dimensions_v_1_0_0_ue0164_i2c_ldr_photoresistor_light_sensor.png)
-- [STEP model](mechanics/unit_3d_v_1_0_ue0164_i2c_ldr_photoresistor_light_sensor.step)
-
-Use the supplied drawings for layout. Confirm electrical limits, connector
-orientation, and mechanical tolerances against product-specific sources before
-using the board in a final assembly.
-
-## Topology
-
-- [Board topology](resources/unit_topology_v_1_0_0_ue0164_i2c_ldr_photoresistor_light_sensor.png)
-
-## Pin & Connector Layout
-
-The board has one populated I2C connector and two optional I2C connector positions. The raw signal is exposed on a separate header. Use the English or Spanish pinout above for the product-specific connector mapping.
+J1, J3 and J4 share the I²C bus and VSYS. J2 exposes the conditioned sensor signal and the same supply rail. Identify pin 1 from the board markings and [schematic](./unit_sch_v_1_0_0_ue0174_i2c_photointerrupter_sensor.pdf) before connecting a host.
 
 ## Functional Description
 
-The GT36537 light-dependent resistor is read through an onboard controller over I2C. A dedicated header also exposes the raw sensor signal for direct analog measurement. See [software usage](../software/README.md) for the documented interfaces.
-
-## Applications
-
-- Ambient light monitoring.
-- Automatic display brightness adjustment.
-- Smart lighting systems.
-- Home and industrial automation.
-- IoT environmental monitoring.
-- Light-level data logging.
-- Educational and prototyping applications.
-- Sensor characterization using the RAW signal output.
-- Integration into I2C sensor networks.
+The IR emitter operates from VSYS through R1. Light reaching the phototransistor drives Q1, which sources current into `SIGNAL`. R7 pulls `SIGNAL` down when the beam is blocked. The schematic shows a link between `SIGNAL` and the controller's PA2 input. Verify the link on the actual assembly when comparing direct and I²C readings.
 
 ## References
 
-- [Product Reference](../docs/hardware/unit_product_reference_v_1_1_0_ue0164_i2c_ldr_photoresistor_light_sensor.pdf)
+- [English pinout](./unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_en.pdf)
+- [Spanish pinout](./unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_es.pdf)
 - [Product Reference source](../tools/product-reference/README.md)
-- [Electrical schematic](unit_sch_v_1_0_0_ue0164_devlab_i2c_ldr_sensor.pdf)
-- [English pinout](./unit_pinout_v_1_0_ue0164_i2c_ldr_photoresistor_light_sensor_en.pdf)
-- [Spanish pinout](./unit_pinout_v_1_0_ue0164_i2c_ldr_photoresistor_light_sensor_es.pdf)
+- [Software usage](../software/README.md)
