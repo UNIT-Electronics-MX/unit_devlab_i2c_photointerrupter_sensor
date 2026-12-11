@@ -1,11 +1,11 @@
 ---
-title: "DevLab I2C LDR Photoresistor Light Sensor"
-subtitle: "Product Reference Manual — MPN: UE0164"
+title: "DevLab I2C Photointerrupter Sensor"
+subtitle: "Product Reference Manual — MPN: UE0174"
 author: "UNIT Electronics"
 lang: en-US
-mpn: "UE0164"
+mpn: "UE0174"
 version: "1.1.0"
-date: "2026-11-02"
+date: "2026-12-11"
 toc-title: "Contents"
 
 # The order of this list determines the chapter order in the final document.

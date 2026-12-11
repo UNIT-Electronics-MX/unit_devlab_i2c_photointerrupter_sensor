@@ -1,25 +1,28 @@
-## **4 Connectors & Pinouts**
+## **4 Connectors and Pinouts**
 
-The released V1.0 pinout for the UE0164 LDR Photoresistor Light Sensor shows
-the top and bottom board views. Check the view and connector orientation
-before wiring.
+### **4.1 Connector and Pin Assignments**
 
-### **4.1 Released Pinout** {.section-page}
-
-![UE0164 LDR Photoresistor Light Sensor pinout, top and bottom views.](../../../hardware/resources/unit_pinout_v_1_0_ue0164_i2c_ldr_photoresistor_light_sensor_en.png){width=5.4in}
-
-**Figure 4.1 — UE0164 pinout, English version.** The Spanish version is linked
-in Section 8.
-
-### **4.2 Connection Groups** {.page-break}
-
-| Group | Labels in the released drawing | Purpose |
+| Pin | J1 / J3 / J4 | J2 |
 |---|---|---|
-| Qwiic I2C connector | `GND`, `VCC`, `SDA`, `SCL` | Power and I2C bus connections |
-| Direct contacts | `VCC`, `GND`, `SIG` | Power and direct access to the analog sensor signal |
-| Service pads | `TX`, `RX`, `RST` | Pads identified in the drawing; consult the hardware design before use |
+| 1 | GND | SIGNAL |
+| 2 | VSYS | GND |
+| 3 | SDA | VSYS |
+| 4 | SCL | — |
 
-The drawing marks optional 4-pin, 1 mm JST connector positions and two solder
-links. Its notes read "Open the pad to disable the I²C SIG signal" for the `I2C`
-link and "Open the pad to disable LDR filter" for the `SNS` link. The pinout does not
-establish electrical limits or connector part numbers.
+### **4.2 I2C Connector Positions and Orientation**
+
+Identify pin 1 on the assembly before connecting power. The I²C connector shields are tied to GND. J2 has a different signal order from the I²C connectors.
+
+### **4.3 Direct Signal and Service Pads**
+
+| Group | Connections |
+|---|---|
+| J2 | SIGNAL, GND, and VSYS |
+| TP1 | Reset |
+| TP2 / TP3 | SDA / SCL |
+| TP4 / TP5 | TX / RX |
+| TP6 / TP7 | TX / RX |
+| TP8 / TP9 | VSYS / GND |
+
+Confirm the pad location against the schematic before probing. When using J2
+alongside an I²C connection, use a common ground and one source for VSYS.

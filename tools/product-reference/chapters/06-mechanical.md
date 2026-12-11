@@ -1,19 +1,22 @@
 ## **6 Mechanical Information**
 
-The supplied board views identify the component and underside layouts of the UE0164 I2C LDR Photoresistor Light Sensor.
-Use the labeled drawings for fit checks; do not infer dimensions by scaling a render.
+### **6.1 Board Dimensions**
 
-### **6.1 Top View** {.section-page}
+| Feature | Nominal dimension |
+|---|---|
+| PCB outline | 27 × 10 mm |
+| PCB thickness | 1.57 mm |
+| H2 drill diameter | 3.10 mm |
+| H2 center from the profile origin | X 10.802 mm, Y 5.000 mm |
 
-![UE0164 I2C LDR Photoresistor Light Sensor top view.](../../../hardware/resources/unit_top_v_1_0_ue0164_i2c_ldr_light_sensor_3d.png){width=4.25in}
+Dimensions come from the UE0174 PCB V1.1 Gerber job, profile, and drill data.
 
-### **6.2 Bottom View** {.section-page}
+### **6.2 Board Views**
 
-![UE0164 I2C LDR Photoresistor Light Sensor bottom view.](../../../hardware/resources/unit_btm_v_1_0_ue0164_i2c_ldr_light_sensor_3d.png){width=4.25in}
+![UE0174 top 2D view](../../../hardware/resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png){width=4.25in}
 
-### **6.3 Board Dimensions** {.section-page}
+![UE0174 bottom 2D view](../../../hardware/resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png){width=4.25in}
 
-![UE0164 I2C LDR Photoresistor Light Sensor dimension drawing.](../../../hardware/resources/unit_dimensions_v_1_0_0_ue0164_i2c_ldr_photoresistor_light_sensor.png){width=6.2in}
+### **6.3 Mounting and Integration Clearances**
 
-Use the dimensions printed on the supplied drawing. PCB thickness, component heights,
-connector clearance, and manufacturing tolerances require separate verification.
+H2 is the mounting hole. Leave clearance for the connector and keep the slot accessible to the passing flag. Confirm mechanical fit on the physical assembly. A dimensioned drawing and CAD model were not included in the supplied package.
