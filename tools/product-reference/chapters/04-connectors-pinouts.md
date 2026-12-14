@@ -28,5 +28,4 @@ in Section 8 to identify pin 1 before connecting power.
 | TP6 / TP7 | TX / RX |
 | TP8 / TP9 | VSYS / GND |
 
-Confirm the pad location against the schematic before probing. When using J2
-alongside an I²C connection, use a common ground and one source for VSYS.
+Simultaneous operation of J2 and the I2C bus requires a common ground and a single source for VSYS.

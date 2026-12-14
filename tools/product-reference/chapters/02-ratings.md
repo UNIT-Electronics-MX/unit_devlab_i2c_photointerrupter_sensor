@@ -8,7 +8,7 @@
 | SDA and SCL pull-ups | 10 kΩ each to VSYS |
 | SIGNAL | Q1 sources from VSYS and R7 provides a 10 kΩ pull-down |
 
-Confirm the approved VSYS range, current budget and host logic compatibility before applying power. The UE0174 source package provides the circuit but does not specify guaranteed voltage limits, supply current or environmental ratings.
+VSYS supplies the optical stage, the controller and the bus pull-ups. The host logic inputs must tolerate the actual rail voltage.
 
 ### **2.2 Controller and Optical Front End**
 

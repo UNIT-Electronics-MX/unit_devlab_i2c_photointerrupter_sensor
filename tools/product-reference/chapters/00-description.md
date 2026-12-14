@@ -1,16 +1,23 @@
 ## **Description**
 
-The DevLab I2C Photointerrupter Sensor (UE0174) detects an object in an optical slot. The onboard infrared emitter and facing phototransistor produce a change on the conditioned `SIGNAL` net when an opaque object crosses the beam. An onboard controller is connected to the shared I²C bus.
+The DevLab I2C Photointerrupter Sensor (MPN **UE0174**) detects an opaque object passing through a slot. The object interrupts the infrared beam between the emitter and phototransistor. The conditioning stage converts the change in photocurrent into a logic level.
 
 ### **Applications**
 
-- Optical endstops and reference positions
-- Counting moving flags or slots
-- Detecting the presence of an object in the optical slot
+- Optical end stops
+- Counting flags on a moving mechanism
+- Detection of a reference position
+
+### **DevLab Format Compatibility**
+
+J1, J3 and J4 share the same I2C bus. A compatible host GPIO can monitor SIGNAL at J2. The PA2 link routes the same signal to the onboard controller.
 
 ### **Hardware Features**
 
-- 8ITR523S02FB0002 slotted emitter and phototransistor
-- PY32F003L24D6TR microcontroller
-- J2 direct signal header and shared I²C connections J1, J3 and J4
-- Red power LED and orange user LED
+- Slotted infrared emitter and phototransistor
+- MMBT3906LP-7B conditioning stage
+- PY32F003 controller with ADC acquisition
+- Beam state, edge detection and 16-bit interruption counter
+- Power and user indicators
+
+The DevLab Device Protocol (DDP) profile uses the 7-bit factory address `0x32` and Device ID `0x0112`.

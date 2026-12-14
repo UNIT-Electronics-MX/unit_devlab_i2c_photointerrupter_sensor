@@ -19,4 +19,4 @@ Dimensions come from the UE0174 PCB V1.1 Gerber job, profile, and drill data.
 
 ### **6.3 Mounting and Integration Clearances**
 
-H2 is the mounting hole. Leave clearance for the connector and keep the slot accessible to the passing flag. Confirm mechanical fit on the physical assembly. A dimensioned drawing and CAD model were not included in the supplied package.
+H2 locates the mounting screw. The slot requires sufficient clearance for the moving flag throughout its travel. The connector and cable remain outside that path.

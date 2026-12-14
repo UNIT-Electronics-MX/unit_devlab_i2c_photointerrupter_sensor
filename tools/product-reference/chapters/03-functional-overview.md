@@ -49,7 +49,7 @@ it to compare clear and blocked levels during bring-up.
 An address stored in Flash takes precedence over the factory address. To read
 a value, write the selector, send STOP, wait approximately 2 ms, and read the
 specified byte count in a separate transaction. The module may stretch SCL.
-Use the protocol notes in Section 8 for address assignment and common commands.
+Chapter 8 identifies the protocol reference for address assignment and common commands.
 
 ### **3.5 DDP Functions**
 
@@ -74,14 +74,7 @@ specified for each selector.
 
 ### **3.7 Optical Signal Integration**
 
-Compare the direct output, PA2 path and software state under the same optical
-conditions. The UE0174 schematic predicts HIGH at J2 when the beam is blocked.
-R8 turns Q1 on when the phototransistor stops conducting. When the slot is clear,
-the phototransistor raises the base through R6 and R7 pulls the output low.
-The firmware defaults to `ITR_BLOCKED_IS_HIGH = 1`. It samples PA2 every 1 ms
-and requires three consecutive samples at or beyond the applicable threshold to
-accept a change. Counts of 2800 or higher qualify as blocked and counts of 1300
-or lower qualify as free. Between thresholds, the accepted state is retained.
+The direct output, PA2 and the software state represent the same optical event. When the beam is blocked, R8 turns Q1 on and J2 goes high. With the beam clear, the phototransistor raises the base through R6 and R7 pulls the output low. Firmware 1.1 samples PA2 every millisecond. Three consecutive counts of at least 2800 indicate a blocked slot. Three counts of 1300 or less indicate a clear slot. Intermediate readings preserve the accepted state.
 
 | Check | Expected Observation |
 |---|---|
@@ -110,8 +103,7 @@ device count before changing the host interval.
 
 ### **3.9 Bench Verification**
 
-Test the direct signal first, then verify that the same physical event is
-reported by the installed firmware.
+The direct signal and the digital response correspond to the same interruption of the beam.
 
 | Step | Expected Result |
 |---|---|
@@ -125,8 +117,6 @@ If scanning fails, check the supply, host bus assignment and idle SDA/SCL
 levels. If only the DDP state fails, compare the J2 signal and ADC readings
 with the firmware polarity.
 
-#### **3.9.1 Support Capture and Handoff**
+#### **3.9.1 Diagnostic Measurements**
 
-Record the board revision, firmware and library versions, VSYS, host and bus
-settings, connector used, scanner output, device identity and the J2, ADC and
-DDP readings for both slot states.
+The board revision, firmware version, supply voltage, bus settings, J2 voltage and ADC code define the test conditions.
