@@ -36,8 +36,6 @@ The **DevLab I2C Photointerrupter Sensor** (UE0174) detects when an object inter
 
 A flag in the slot changes the conditioned signal at J2. Compatible DDP firmware reports beam state, raw ADC samples and pulse count over I2C.
 
-See the [functional overview](tools/product-reference/chapters/03-functional-overview.md) and [Product Reference source](tools/product-reference/README.md).
-
 ## Applications
 
 - Optical endstop or reference-position sensing.
