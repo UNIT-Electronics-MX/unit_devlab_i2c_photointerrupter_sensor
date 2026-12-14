@@ -22,6 +22,6 @@
 
 ### **1.3 Board Views**
 
-![UE0174 top view](../../../hardware/resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png){width=4.25in}
-
-![UE0174 bottom view](../../../hardware/resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png){width=4.25in}
+| Top | Bottom |
+|---|---|
+| ![UE0174 top view](../../../hardware/resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png){width=2.9in} | ![UE0174 bottom view](../../../hardware/resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png){width=2.9in} |

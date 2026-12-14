@@ -13,9 +13,9 @@ Dimensions come from the UE0174 PCB V1.1 Gerber job, profile, and drill data.
 
 ### **6.2 Board Views**
 
-![UE0174 top 2D view](../../../hardware/resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png){width=4.25in}
-
-![UE0174 bottom 2D view](../../../hardware/resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png){width=4.25in}
+| Top | Bottom |
+|---|---|
+| ![UE0174 top 3D view](../../../hardware/resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png){width=2.9in} | ![UE0174 bottom 3D view](../../../hardware/resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png){width=2.9in} |
 
 ### **6.3 Mounting and Integration Clearances**
 

@@ -11,7 +11,7 @@ void loop() {
   static int previousLevel = -1;
   const int level = digitalRead(SIGNAL_PIN);
   if (level != previousLevel) {
-    Serial.println(level == HIGH ? "HIGH - beam clear" : "LOW - beam blocked");
+    Serial.println(level == HIGH ? "HIGH - beam blocked" : "LOW - beam clear");
     previousLevel = level;
   }
   delay(5);

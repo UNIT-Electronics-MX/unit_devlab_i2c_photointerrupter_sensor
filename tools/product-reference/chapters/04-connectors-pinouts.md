@@ -11,13 +11,17 @@
 
 ### **4.2 I2C Connector Positions and Orientation**
 
-Identify pin 1 on the assembly before connecting power. The I²C connector shields are tied to GND. J2 has a different signal order from the I²C connectors.
+J1, J3 and J4 are 1 mm pitch connector positions on the same I2C bus.
+The shields are tied to GND. Use the 3D board view and the pinout PDFs
+in Section 8 to identify pin 1 before connecting power.
+
+![UE0174 top view showing VCC, SIG, SDA and SCL markings](../../../hardware/resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png){width=3.5in}
 
 ### **4.3 Direct Signal and Service Pads**
 
 | Group | Connections |
 |---|---|
-| J2 | SIGNAL, GND, and VSYS |
+| J2 | 2.54 mm header with SIGNAL, GND and VSYS |
 | TP1 | Reset |
 | TP2 / TP3 | SDA / SCL |
 | TP4 / TP5 | TX / RX |

@@ -1,42 +1,63 @@
 # DevLab I2C Photointerrupter Sensor Hardware
 
-| Field | Value |
+The **UE0174** exposes the conditioned optical signal at J2 and connects its onboard controller to the shared I2C bus at J1, J3 and J4.
+
+## Key Technical Specifications
+
+| Item | UE0174 |
 |---|---|
-| MPN | UE0174 |
 | Photointerrupter (IC2) | 8ITR523S02FB0002 |
 | Microcontroller (IC1) | PY32F003L24D6TR |
-| Supply rail | VSYS |
-| Schematic revision | 1.0 |
-| Board image version | 1.1.0 |
+| I2C connectors | Four positions, 1 mm pitch |
+| Direct header (J2) | 2.54 mm pitch |
+| Indicators | Red `PWR1` and orange `USR_LED`. Firmware v1.1 exposes no DDP commands for `USR_LED`. |
+| Schematic / PCB fabrication | Rev 1.0 / V1.1 |
 
-## Board Views
+## Hardware Architecture
 
-![UE0174 top view](resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png)
+The emitter operates from `VSYS` through R1. When the beam is blocked, R8 pulls the base of Q1 low and Q1 drives `SIGNAL` high. With the slot clear, the phototransistor raises the base voltage through R6, turning Q1 off so R7 pulls `SIGNAL` low. These are the expected electrical levels from the schematic. Verify both levels on the assembly during bring-up.
 
-![UE0174 bottom view](resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png)
+| Readout | Signal path |
+|---|---|
+| Direct GPIO | IC2 → Q1/R7 → J2 `SIG` → host GPIO |
+| I2C | IC2 → Q1/R7 → `SIGNAL` link → IC1 PA2 → shared I2C bus |
 
-- [Top 2D view](resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png)
-- [Bottom 2D view](resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_2d.png)
-- [Electrical schematic](./unit_sch_v_1_0_0_ue0174_i2c_photointerrupter_sensor.pdf)
+### Power and Signal Levels
+
+The schematic calls the supply `VSYS` and the board labels it `VCC`. SDA and SCL each have a 10 kΩ pull-up to this rail. Use a common ground and verify the supply and host logic limits before connecting the module. If several modules share the bus, account for their pull-ups in parallel.
+
+[UE0174 Rev 1.0 schematic](unit_sch_v_1_0_0_ue0174_i2c_photointerrupter_sensor.pdf)
 
 ## Pinout
 
-| Pin | J1 / J3 / J4 | J2 |
+| Pin | I2C (J1, J3, J4) | Direct Header (J2) |
 |---|---|---|
-| 1 | GND | SIGNAL |
-| 2 | VSYS | GND |
-| 3 | SDA | VSYS |
-| 4 | SCL | — |
+| 1 | `GND` | `SIGNAL` (`SIG`) |
+| 2 | `VSYS` (`VCC`) | `GND` |
+| 3 | `SDA` | `VSYS` (`VCC`) |
+| 4 | `SCL` | — |
 
-J1, J3 and J4 share the I²C bus and VSYS. J2 exposes the conditioned sensor signal and the same supply rail. Identify pin 1 from the board markings and [schematic](./unit_sch_v_1_0_0_ue0174_i2c_photointerrupter_sensor.pdf) before connecting a host.
+Identify pin 1 using the board markings and the schematic. When using both interfaces, power the common rail from a single source.
 
-## Functional Description
+[English pinout (PDF)](unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_en.pdf) · [Spanish pinout (PDF)](unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_es.pdf)
 
-The IR emitter operates from VSYS through R1. Light reaching the phototransistor drives Q1, which sources current into `SIGNAL`. R7 pulls `SIGNAL` down when the beam is blocked. The schematic shows a link between `SIGNAL` and the controller's PA2 input. Verify the link on the actual assembly when comparing direct and I²C readings.
+## Board Views
+
+| Top | Bottom |
+|---|---|
+| ![UE0174 top view](resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png) | ![UE0174 bottom view](resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png) |
+
+
+## Dimensions
+
+| Feature | Nominal Dimension |
+|---|---|
+| PCB outline | 27 × 10 mm |
+| PCB thickness | 1.57 mm |
+| H2 drill diameter | 3.10 mm |
 
 ## References
 
-- [English pinout](./unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_en.pdf)
-- [Spanish pinout](./unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_es.pdf)
-- [Product Reference source](../tools/product-reference/README.md)
-- [Software usage](../software/README.md)
+- [Product Reference source](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_photointerrupter_sensor/blob/main/tools/product-reference/README.md)
+- [Mounting and integration clearances](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_photointerrupter_sensor/blob/main/tools/product-reference/chapters/06-mechanical.md)
+- [Software setup](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_photointerrupter_sensor/blob/main/software/README.md)

@@ -21,6 +21,7 @@ Confirm the approved VSYS range, current budget and host logic compatibility bef
 
 ### **2.3 Digital Interface and Firmware Characteristics**
 
-Use the installed firmware specification for the address, supported clock range,
-timing, and readout format. Match the host I/O voltage limits to the VSYS-referenced
-signal and bus pull-ups before connecting the host.
+Match the host I/O voltage limits to the VSYS-referenced signal and bus pull-ups
+before connecting the host. Firmware v1.1 supports an I2C clock of up to
+400 kHz. Section 3 lists the response timing and DDP commands. Verify operation
+on the assembled module during bring-up.

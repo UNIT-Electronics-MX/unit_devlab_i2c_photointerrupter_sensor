@@ -2,8 +2,9 @@
 
 ### **9.1 UE0174 Schematic**
 
-The Rev 1.0 drawing identifies IC1, the optical front end, the shared I²C
-connectors, J2, and the test points. See Section 8 for the vector PDF.
+![UE0174 Rev 1.0 schematic showing the optical front end, controller, I2C hub and service pads](../assets/board-schematic.png){width=6.2in}
+
+See Section 8 for the original vector PDF.
 
 ### **9.2 Document Control**
 
@@ -14,3 +15,4 @@ connectors, J2, and the test points. See Section 8 for the vector PDF.
 | Fabrication reference | PCB V1.1 |
 | Board images | 1.1.0 as marked in the supplied filenames |
 | Product Reference | 1.1.0 |
+| Software references | Firmware summary for unit_firmware_i2c_itr523s_py32 v1.1 and DevLab_PhotoInterrupter v1.0.1 |
