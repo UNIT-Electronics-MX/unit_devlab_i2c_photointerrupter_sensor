@@ -1,21 +1,24 @@
 # DevLab I2C Photointerrupter Sensor Product Reference Source
 
-MPN **UE0174**
+MPN **UE0174** · Product Reference
 
-The chapters in `chapters/` are assembled in the order specified by `book.yml`.
-They use the UE0174 schematic and board views in `hardware/`. The BOM and Gerber
-package in [assets/technical](assets/technical/) are technical references for the
-component and mechanical sections.
+[book.yml](book.yml) defines the order of the [Markdown chapters](chapters/). The [hardware guide](../../hardware/README.md) links the schematic and [board views](../../hardware/resources/). The [BOM and Gerber package](assets/technical/) provide the component and mechanical references.
+
+- [Ratings](chapters/02-ratings.md)
+- [Functional Overview](chapters/03-functional-overview.md)
+- [Connectors and Pinouts](chapters/04-connectors-pinouts.md)
+- [Board Operation](chapters/05-board-operation.md)
+- [Reference Documentation](chapters/08-references.md)
+
+## Build
 
 Run from the repository root with Pandoc and WeasyPrint or a supported Chrome/Chromium installation.
 
 ```bash
-./tools/product-reference/build.sh
+bash tools/product-reference/build.sh
 ```
 
-The builder writes Markdown, DOCX, HTML and PDF to `build/product-reference/`
-by default. Pass an output directory as the first argument to change the location.
-GitHub Actions publishes the PDF and DOCX alongside the hardware downloads.
+The builder writes Markdown, DOCX, HTML and PDF to `build/product-reference/` by default. Pass an output directory as the first argument to change the location. GitHub Actions publishes the PDF and DOCX alongside the hardware downloads.
 
 ## Figure Sizes
 

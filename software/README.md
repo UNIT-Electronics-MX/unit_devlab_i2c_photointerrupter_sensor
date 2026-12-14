@@ -1,4 +1,4 @@
-# Using the DevLab UE0174 Photointerrupter
+# DevLab I2C Photointerrupter Sensor Software
 
 ## I2C Bring-Up
 
@@ -10,7 +10,7 @@
 
 Firmware v1.1 and the Arduino driver v1.0.1 both use `0x32` as the default address. If a custom address is saved in Flash, pass the scanned address to the driver constructor. See the [I2C protocol notes](protocol/README.md).
 
-## Direct GPIO Bring-Up
+## Module Operation
 
 Connect a voltage-compatible host GPIO input to J2 pin 1, ground to pin 2 and `VSYS` to pin 3 if using J2 to power the module. Run [beam_state](examples/gpio/cpp_examples/beam_state/beam_state.ino) and set `SIGNAL_PIN` to the actual host GPIO. The schematic predicts LOW with the slot clear and HIGH with an opaque flag blocking the beam.
 

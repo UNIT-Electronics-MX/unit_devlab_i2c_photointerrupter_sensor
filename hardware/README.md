@@ -11,6 +11,8 @@ The **UE0174** exposes the conditioned optical signal at J2 and connects its onb
 | I2C connectors | Four positions, 1 mm pitch |
 | Direct header (J2) | 2.54 mm pitch |
 | Indicators | Red `PWR1` and orange `USR_LED`. Firmware v1.1 exposes no DDP commands for `USR_LED`. |
+| Factory I2C address | `0x32` (7-bit) |
+| DDP Device ID | `0x0112` |
 | Schematic / PCB fabrication | Rev 1.0 / V1.1 |
 
 ## Hardware Architecture
@@ -41,14 +43,13 @@ Identify pin 1 using the board markings and the schematic. When using both inter
 
 [English pinout (PDF)](unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_en.pdf) · [Spanish pinout (PDF)](unit_pinout_v_1_0_ue0174_i2c_photointerrupter_sensor_es.pdf)
 
-## Board Views
+## Board Views and Topology
 
 | Top | Bottom |
 |---|---|
 | ![UE0174 top view](resources/unit_top_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png) | ![UE0174 bottom view](resources/unit_btm_v_1_1_0_ue0174_i2c_photointerrupter_sensor_3d.png) |
 
-
-## Dimensions
+## Dimensions and CAD
 
 | Feature | Nominal Dimension |
 |---|---|
@@ -56,8 +57,11 @@ Identify pin 1 using the board markings and the schematic. When using both inter
 | PCB thickness | 1.57 mm |
 | H2 drill diameter | 3.10 mm |
 
+A CAD model is pending.
+
 ## References
 
 - [Product Reference source](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_photointerrupter_sensor/blob/main/tools/product-reference/README.md)
+- [Connectors and pinouts](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_photointerrupter_sensor/blob/main/tools/product-reference/chapters/04-connectors-pinouts.md)
 - [Mounting and integration clearances](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_photointerrupter_sensor/blob/main/tools/product-reference/chapters/06-mechanical.md)
 - [Software setup](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_photointerrupter_sensor/blob/main/software/README.md)

@@ -48,7 +48,7 @@ The valid address range is `0x08`–`0x77`. Read the final acknowledgment for an
 
 The legacy selectors `0x3D` and `0x3E` alias address assignment and factory reset. Legacy `0x3F` reports an address source as result `0x0A` for factory or `0x0F` for Flash. `0x30`/`0x31` alias the NRST commands and `0xFE`/`0xFF` alias reset and watchdog reset. `0x3A` stores one user byte in Flash as a deferred write with two `0x0C` results, and `0x3B` reads that byte.
 
-## Sensor Commands
+## Module Commands
 
 On the UE0174 schematic, PA2 receives the conditioned `SIGNAL` net through the board link. The firmware samples that input and derives the digital state from the ADC value.
 
